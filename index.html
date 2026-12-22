@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="张明的个人作品集 - 全栈开发工程师，专注于打造优雅、高效的 Web 产品。" />
+  <meta name="keywords" content="作品集, 简历, 全栈开发, Web 开发, 前端工程师, 张明" />
+  <meta name="author" content="张明" />
+  <meta property="og:title" content="张明 | 全栈开发工程师作品集" />
+  <meta property="og:description" content="专注于打造优雅、高效的 Web 产品。查看我的项目经验与技能。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>张明 | 全栈开发工程师作品集</title>
+
+  <style>
+    /* ============ 设计变量（浅色主题） ============ */
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --accent: #06b6d4;
+      --gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-width: 1120px;
+      --header-h: 72px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============ 深色主题 ============ */
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-soft: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #818cf8;
+      --primary-hover: #a5b4fc;
+      --primary-soft: rgba(129, 140, 248, 0.15);
+      --accent: #22d3ee;
+      --gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ============ 基础重置 ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--transition), color var(--transition);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+    ::selection { background: var(--primary); color: #fff; }
+
+    .container { max-width: var(--max-width); margin-inline: auto; padding-inline: 24px; }
+    .section { padding-block: 96px; }
+    .section-alt { background: var(--bg-elevated); }
+
+    /* 跳转链接（无障碍） */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 999;
+      background: var(--primary); color: #fff; padding: 12px 20px; border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* ============ 顶部导航 ============ */
+    .header {
+      position: sticky; top: 0; z-index: 100; height: var(--header-h);
+      background: color-mix(in srgb, var(--bg-elevated) 85%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .header.scrolled { border-bottom-color: var(--border); box-shadow: var(--shadow-sm); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .logo {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px;
+      background: var(--gradient); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo span { -webkit-text-fill-color: var(--text); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      font-size: 0.95rem; font-weight: 500; color: var(--text-muted);
+      transition: color var(--transition); position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border: 1px solid var(--border); background: var(--bg-elevated);
+      color: var(--text); border-radius: 10px; transition: var(--transition);
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .menu-toggle { display: none; }
+    .sun-icon, .moon-icon { display: none; }
+    [data-theme="light"] .sun-icon, :root:not([data-theme="dark"]) .sun-icon { display: block; }
+    [data-theme="dark"] .moon-icon { display: block; }
+
+    /* ============ Hero ============ */
+    .hero {
+      position: relative; overflow: hidden; min-height: calc(100dvh - var(--header-h));
+      display: flex; align-items: center; padding-block: 80px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px; opacity: 0.35;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%); z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+      background: var(--primary-soft); color: var(--primary); border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
+    }
+    .badge .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 0 4px rgba(16,185,129,0.15); }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 1.15; margin: 0 0 20px; letter-spacing: -2px; }
+    .hero h1 .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-lead { font-size: 1.15rem; color: var(--text-muted); max-width: 540px; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px;
+      border-radius: var(--radius-sm); font-weight: 600; font-size: 0.95rem;
+      transition: var(--transition); border: 2px solid transparent;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--gradient); color: #fff; box-shadow: var(--shadow); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: var(--bg-elevated); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+    /* 头像插画（纯 CSS/SVG，无外部图片依赖） */
+    .hero-visual { display: flex; justify-content: center; }
+    .avatar-wrap { position: relative; width: 340px; max-width: 80vw; aspect-ratio: 1; }
+    .avatar-ring {
+      position: absolute; inset: 0; border-radius: 50%; background: var(--gradient);
+      animation: float 6s ease-in-out infinite;
+    }
+    .avatar-ring::after {
+      content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--bg);
+    }
+    .avatar-core {
+      position: absolute; inset: 24px; border-radius: 50%; overflow: hidden;
+      display: grid; place-items: center; background: var(--bg-soft);
+    }
+    .avatar-core svg { width: 100%; height: 100%; }
+    .float-badge {
+      position: absolute; background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600;
+    }
+    .float-badge .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
+    .float-badge.one { top: 8%; right: -4%; animation: float 5s ease-in-out infinite 0.5s; }
+    .float-badge.two { bottom: 10%; left: -6%; animation: float 5.5s ease-in-out infinite 1s; }
+    .float-badge .ico.code { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+    .float-badge .ico.design { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+    /* 统计数字 */
+    .stats { display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+    .stat h3 { font-size: 2rem; margin: 0; background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ============ 通用区块标题 ============ */
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+    .section-tag { color: var(--primary); font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 12px 0 16px; letter-spacing: -1px; }
+    .section-head p { color: var(--text-muted); margin: 0; }
+
+    /* ============ 关于我 ============ */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-text h3 { font-size: 1.6rem; margin: 0 0 16px; }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; }
+    .about-text strong { color: var(--text); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .tag {
+      padding: 8px 16px; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 999px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .tag:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+    .skill-card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow);
+    }
+    .skill-item { margin-bottom: 22px; }
+    .skill-item:last-child { margin-bottom: 0; }
+    .skill-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+    .skill-label span:last-child { color: var(--primary); }
+    .skill-track { height: 8px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
+    .skill-fill {
+      height: 100%; width: 0; border-radius: 999px; background: var(--gradient);
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============ 项目 ============ */
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .project-card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: var(--transition); display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+    .project-thumb { height: 180px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .project-thumb svg { width: 64px; height: 64px; opacity: 0.9; }
+    .thumb-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .thumb-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .thumb-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .thumb-4 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .thumb-5 { background: linear-gradient(135deg, #fa709a, #fee140); }
+    .thumb-6 { background: linear-gradient(135deg, #30cfd0, #330867); }
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .project-body h3 { margin: 0 0 10px; font-size: 1.2rem; }
+    .project-body p { color: var(--text-muted); font-size: 0.92rem; margin: 0 0 18px; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .project-tags span { font-size: 0.75rem; padding: 4px 10px; background: var(--primary-soft); color: var(--primary); border-radius: 6px; font-weight: 600; }
+    .project-link { color: var(--primary); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .project-link:hover { gap: 10px; }
+    .project-link svg { width: 16px; height: 16px; }
+
+    /* ============ 经历时间线 ============ */
+    .timeline { position: relative; max-width: 760px; margin-inline: auto; }
+    .timeline::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; padding-left: 60px; margin-bottom: 40px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: 11px; top: 6px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--gradient); border: 4px solid var(--bg-elevated); box-shadow: 0 0 0 2px var(--primary);
+    }
+    .timeline-item h3 { margin: 0 0 4px; font-size: 1.15rem; }
+    .timeline-meta { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; }
+    .timeline-item p { color: var(--text-muted); margin: 0; }
+
+    /* ============ 联系 ============ */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+    .contact-info h3 { font-size: 1.6rem; margin: 0 0 16px; }
+    .contact-info p { color: var(--text-muted); margin-bottom: 28px; }
+    .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+    .contact-list li { display: flex; align-items: center; gap: 14px; }
+    .contact-ico {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .contact-ico svg { width: 20px; height: 20px; }
+    .contact-list a, .contact-list span { color: var(--text-muted); transition: color var(--transition); }
+    .contact-list a:hover { color: var(--primary); }
+    .contact-form { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 13px 16px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font-size: 0.95rem; transition: var(--transition);
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-msg { margin-top: 14px; font-size: 0.9rem; font-weight: 600; color: #10b981; min-height: 20px; }
+
+    /* ============ 页脚 ============ */
+    .footer { text-align: center; padding-block: 40px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
+    .footer .socials { display: flex; justify-content: center; gap: 16px; margin-bottom: 18px; }
+    .footer .socials a {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--bg-soft);
+      display: grid; place-items: center; color: var(--text-muted); transition: var(--transition);
+    }
+    .footer .socials a:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
+    .footer .socials svg { width: 18px; height: 18px; }
+
+    /* ============ 滚动出现动画 ============ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============ 响应式 ============ */
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { order: -1; }
+      .avatar-wrap { width: 280px; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links {
+        position: absolute; top: var(--header-h); left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border); padding: 12px 24px;
+        transform: translateY(-150%); opacity: 0; transition: var(--transition); pointer-events: none;
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .nav-links a { padding: 14px 0; width: 100%; border-bottom: 1px solid var(--border); }
+      .nav-links a:last-child { border-bottom: none; }
+      .menu-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      .section { padding-block: 72px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .stats { gap: 24px; }
+      .stat h3 { font-size: 1.6rem; }
+      .contact-form, .skill-card { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳转到主要内容</a>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#home" class="logo">张明<span>.dev</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#about">关于</a>
+        <a href="#projects">项目</a>
+        <a href="#experience">经历</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="切换深浅主题" title="切换主题">
+          <!-- 太阳图标（浅色时显示） -->
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- 月亮图标（深色时显示） -->
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge"><span class="dot"></span> 目前可接受新的合作机会</div>
+          <h1>你好，我是<br /><span class="gradient-text">张明</span></h1>
+          <p class="hero-lead">一名充满热情的<strong>全栈开发工程师</strong>，专注于用代码打造优雅、高效且用户友好的 Web 产品。我相信好的设计能让技术更有温度。</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              查看我的作品
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              联系我
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+          </div>
+          <div class="stats">
+            <div class="stat"><h3 data-count="5">0</h3><p>年开发经验</p></div>
+            <div class="stat"><h3 data-count="40" data-suffix="+">0</h3><p>完成项目</p></div>
+            <div class="stat"><h3 data-count="20" data-suffix="+">0</h3><p>服务客户</p></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="avatar-wrap">
+            <div class="avatar-ring"></div>
+            <div class="avatar-core">
+              <!-- 内联 SVG 头像插画，无外部图片依赖 -->
+              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="开发者头像插画">
+                <defs>
+                  <linearGradient id="avBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#06b6d4"/>
+                  </linearGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#avBg)"/>
+                <circle cx="100" cy="78" r="34" fill="#fff" opacity="0.95"/>
+                <path d="M40 190 c0-40 27-66 60-66 s60 26 60 66" fill="#fff" opacity="0.95"/>
+                <circle cx="88" cy="78" r="4" fill="#4f46e5"/><circle cx="112" cy="78" r="4" fill="#4f46e5"/>
+                <path d="M90 92 q10 8 20 0" stroke="#4f46e5" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="float-badge one"><span class="ico code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span> 全栈开发</div>
+            <div class="float-badge two"><span class="ico design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></span> UI/UX 设计</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 关于我 ============ -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">关于我</span>
+          <h2>用技术解决问题，用设计传递价值</h2>
+          <p>持续学习、热爱创造，享受把想法变成现实的过程。</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <h3>你好，我是张明 👋</h3>
+            <p>我是一名拥有 <strong>5 年经验</strong>的全栈开发工程师，擅长从需求分析到产品上线的完整流程。 Whether it's a 精致的交互界面，还是一套稳健的后端服务，我都乐于迎接挑战。</p>
+            <p>工作之外，我热衷于<strong>开源贡献</strong>、撰写技术博客，并持续探索前端架构与性能优化的更多可能。我相信保持好奇心，是不断进步的最好方式。</p>
+            <div class="tag-list" aria-label="技能标签">
+              <span class="tag">JavaScript / TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">Vue</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Python</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Docker</span>
+              <span class="tag">UI/UX</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-item"><div class="skill-label"><span>前端开发 (React / Vue)</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95%"></div></div></div>
+            <div class="skill-item"><div class="skill-label"><span>后端开发 (Node.js / Python)</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88%"></div></div></div>
+            <div class="skill-item"><div class="skill-label"><span>UI/UX 设计</span><span>75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75%"></div></div></div>
+            <div class="skill-item"><div class="skill-label"><span>数据库与 DevOps</span><span>82%</span></div><div class="skill-track"><div class="skill-fill" data-width="82%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 项目 ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">精选项目</span>
+          <h2>我最近完成的工作</h2>
+          <p>从概念到落地，每一个项目都是一次完整的创造之旅。</p>
+        </div>
+        <div class="projects-grid">
+          <!-- 项目卡片 1 -->
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg></div>
+            <div class="project-body">
+              <h3>智能电商后台</h3>
+              <p>为中型电商企业打造的全栈管理平台，支持订单、库存、数据分析等核心模块。</p>
+              <div class="project-tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
+              <a href="#" class="project-link" aria-label="查看项目 智能电商后台 详情">了解更多 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+          </article>
+          <!-- 项目卡片 2 -->
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <div class="project-body">
+              <h3>移动健康 App</h3>
+              <p>基于跨平台框架的健康管理应用，集成运动追踪、饮食记录与可视化报表。</p>
+              <div class="project-tags"><span>React Native</span><span>TypeScript</span></div>
+              <a href="#" class="project-link" aria-label="查看项目 移动健康 App 详情">了解更多 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+          </article>
+          <!-- 项目卡片 3 -->
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+            <div class="project-body">
+              <h3>数据可视化看板</h3>
+              <p>面向企业决策层的实时数据大屏，支持多维度交互分析和动态图表渲染。</p>
+              <div class="project-tags"><span>Vue</span><span>ECharts</span><span>WebSocket</span></div>
+              <a href="#" class="project-link" aria-label="查看项目 数据可视化看板 详情">了解更多 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+          </article>
+          <!-- 项目卡片 4 -->
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg></div>
+            <div class="project-body">
+              <h3>团队协作工具</h3>
+              <p>轻量级任务协作系统，包含看板、实时评论、文件共享与消息通知功能。</p>
+              <div class="project-tags"><span>Next.js</span><span>Socket.io</span><span>MongoDB</span></div>
+              <a href="#" class="project-link" aria-label="查看项目 团队协作工具 详情">了解更多 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+          </article>
+          <!-- 项目卡片 5 -->
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v12H4z"></path><polyline points="8 20 16 20"></polyline><polyline points="12 16 12 20"></polyline></svg></div>
+            <div class="project-body">
+              <h3>在线教育平台</h3>
+              <p>支持课程点播、直播互动与在线考试的教育系统，服务上千名学员稳定使用。</p>
+              <div class="project-tags"><span>React</span><span>Python</span><span>Redis</span></div>
+              <a href="#" class="project-link" aria-label="查看项目 在线教育平台 详情">了解更多 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+          </article>
+          <!-- 项目卡片 6 -->
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+            <div class="project-body">
+              <h3>开源组件库</h3>
+              <p>一套基于设计系统的 React 组件库，提供 50+ 可复用组件与完整文档站点。</p>
+              <div class="project-tags"><span>TypeScript</span><span>Storybook</span></div>
+              <a href="#" class="project-link" aria-label="查看项目 开源组件库 详情">了解更多 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 经历 ============ -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">工作经历</span>
+          <h2>我的成长轨迹</h2>
+          <p>每一段经历，都让我成为更好的工程师。</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h3>高级全栈开发工程师</h3>
+            <div class="timeline-meta">星河科技 · 2022.06 — 至今</div>
+            <p>负责核心产品线的前端架构设计与后端服务开发，带领 4 人小组交付多个企业客户项目，主导性能优化使页面加载速度提升 40%。</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h3>前端开发工程师</h3>
+            <div class="timeline-meta">云图网络 · 2020.07 — 2022.05</div>
+            <p>参与多个 B 端产品的前端开发，搭建组件库与工程化体系，推动团队开发效率提升，并沉淀了完善的技术文档。</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h3>计算机科学与技术 学士</h3>
+            <div class="timeline-meta">某某大学 · 2016 — 2020</div>
+            <p>主修软件工程、数据结构与算法、Web 开发等课程。在校期间参与多个开源项目，毕业设计获评优秀。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 联系 ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">联系我</span>
+          <h2>让我们一起创造点什么</h2>
+          <p>有项目想法或合作意向？欢迎随时联系我，我通常会在 24 小时内回复。</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>联系方式</h3>
+            <p>你可以通过以下方式找到我，期待与你交流。</p>
+            <ul class="contact-list">
+              <li>
+                <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </li>
+              <li>
+                <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/yourname</a>
+              </li>
+              <li>
+                <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+                <span>中国 · 深圳</span>
+              </li>
+            </ul>
+          </div>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">你的名字</label>
+                <input type="text" id="name" name="name" placeholder="张三" required />
+              </div>
+              <div class="form-group">
+                <label for="email">电子邮箱</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">主题</label>
+              <input type="text" id="subject" name="subject" placeholder="想聊些什么？" />
+            </div>
+            <div class="form-group">
+              <label for="message">留言内容</label>
+              <textarea id="message" name="message" placeholder="请详细描述你的需求..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+              发送消息
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="socials">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"></path></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3v10zM6.5 7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM19 19h-3v-5c0-1.2-.4-2-1.5-2-.8 0-1.3.5-1.5 1-.1.3-.1.7-.1 1v5h-3V9h3v1.3c.4-.7 1.2-1.4 2.5-1.4 1.8 0 3.1 1.1 3.1 3.6V19z"></path></svg>
+        </a>
+        <a href="mailto:hello@example.com" aria-label="邮箱">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        </a>
+      </div>
+      <p>&copy; <span id="year">2026</span> 张明. 保留所有权利. 用 ❤️ 与代码构建.</p>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    /* ===== 主题切换（记忆偏好） ===== */
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    try {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    } catch (e) {
+      root.setAttribute('data-theme', 'light');
+    }
+    themeToggle.addEventListener('click', function () {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* 忽略存储限制 */ }
+    });
+
+    /* ===== 移动端菜单 ===== */
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    });
+    // 点击导航项后自动收起菜单
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ===== 导航栏滚动效果 ===== */
+    const header = document.getElementById('header');
+    function onScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ===== 滚动出现动画 + 技能条/数字动画 ===== */
+    function animateCount(el) {
+      const target = Number(el.getAttribute('data-count')) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 1400;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        // 触发技能进度条
+        entry.target.querySelectorAll('.skill-fill').forEach(function (fill) {
+          fill.style.width = fill.getAttribute('data-width');
+        });
+        // 触发数字计数（仅一次）
+        entry.target.querySelectorAll('[data-count]').forEach(function (num) {
+          if (!num.dataset.done) { num.dataset.done = '1'; animateCount(num); }
+        });
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      revealObserver.observe(el);
+    });
+
+    /* ===== 当前导航高亮 ===== */
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = navLinks.querySelectorAll('a');
+    const navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { navObserver.observe(s); });
+
+    /* ===== 联系表单（前端演示，无后端） ===== */
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); // 阻止默认提交，避免页面刷新
+      const name = form.querySelector('#name');
+      const email = form.querySelector('#email');
+      const message = form.querySelector('#message');
+      if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
+        formMsg.style.color = '#ef4444';
+        formMsg.textContent = '请填写所有必填项。';
+        return;
+      }
+      formMsg.style.color = '#10b981';
+      formMsg.textContent = '消息已收到！这是演示表单，接入后端后即可真实发送。';
+      form.reset();
+    });
+
+    /* ===== 页脚年份 ===== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
